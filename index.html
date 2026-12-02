@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo-nexus.jpg">
+<title>Nexus Soluciones</title>
+<meta name="description" content="Software para restaurantes: punto de venta, comandas, corte de caja, inventario y un asistente con IA. Instalación y acompañamiento en tu restaurante.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una sola columna de secciones; el hero pone el texto junto a un ticket de corte impreso (el objeto que todo restaurante conoce). */
+:root {
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --ink: #0B1A2E;
+  --muted: #4E5B70;
+  --line: #D8DEE8;
+  --accent: #1556B8;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E3ECFA;
+  --band: #0B1A2E;
+  --band-ink: #E8EEF8;
+  --band-muted: #A9B6CC;
+  --band-line: #22324D;
+  --paper: #FFFFFF;
+  --paper-ink: #1B2333;
+  --paper-shadow: 0 18px 40px -18px rgba(11, 26, 46, .35);
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Barlow", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A111D; --surface: #111A29; --ink: #E7ECF4; --muted: #9BA7BA; --line: #233047;
+    --accent: #6A9BEB; --accent-ink: #07101C; --accent-soft: #15233C;
+    --band: #13203A; --band-ink: #E8EEF8; --band-muted: #A9B6CC; --band-line: #2A3B5C;
+    --paper: #ECEFF4; --paper-ink: #1B2333; --paper-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A111D; --surface: #111A29; --ink: #E7ECF4; --muted: #9BA7BA; --line: #233047;
+  --accent: #6A9BEB; --accent-ink: #07101C; --accent-soft: #15233C;
+  --band: #13203A; --band-ink: #E8EEF8; --band-muted: #A9B6CC; --band-line: #2A3B5C;
+  --paper: #ECEFF4; --paper-ink: #1B2333; --paper-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Encabezado */
+.top { border-bottom: 1px solid var(--line); background: var(--bg); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand img { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #F6F5F0; }
+.brand span { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: .06em; text-transform: uppercase; }
+.nav { display: flex; align-items: center; gap: 22px; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
+.nav a:hover { color: var(--ink); }
+.nav .solo-ancho { display: inline; }
+@media (max-width: 760px) { .nav .solo-ancho { display: none; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-body); font-weight: 600; font-size: 16px;
+  padding: 12px 20px; border-radius: 10px; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: transform .15s ease, background-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primario { background: var(--accent); color: var(--accent-ink); }
+.btn-secundario { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-chico { padding: 8px 14px; font-size: 15px; }
+
+/* Hero */
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 48px; align-items: center; padding-block: 64px 72px;
+}
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-block: 40px 56px; } }
+.eyebrow { font-weight: 600; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { font-size: clamp(42px, 6.4vw, 72px); font-weight: 700; margin-top: 14px; }
+.hero .lead { font-size: 19px; color: var(--muted); margin-top: 20px; max-width: 34em; }
+.hero .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* El ticket */
+.ticket-lado { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ticket {
+  position: relative; width: 100%; max-width: 330px;
+  background: var(--paper); color: var(--paper-ink);
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.7;
+  padding: 22px 22px 30px; box-shadow: var(--paper-shadow);
+  font-variant-numeric: tabular-nums; transform: rotate(1.2deg);
+}
+.ticket::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background:
+    linear-gradient(-45deg, transparent 7px, var(--paper) 0) 0 0 / 14px 10px repeat-x,
+    linear-gradient(45deg, transparent 7px, var(--paper) 0) 0 0 / 14px 10px repeat-x;
+}
+.ticket .cab { text-align: center; font-weight: 500; letter-spacing: .04em; }
+.ticket .sub { text-align: center; font-size: 12px; opacity: .75; }
+.ticket hr { border: 0; border-top: 1px dashed currentColor; opacity: .45; margin: 10px 0; }
+.ticket .renglon { display: flex; gap: 6px; align-items: baseline; }
+.ticket .renglon .relleno { flex: 1; border-bottom: 1px dotted currentColor; opacity: .4; transform: translateY(-4px); }
+.ticket .total { font-weight: 500; font-size: 14px; }
+.nota-ejemplo { font-size: 13px; color: var(--muted); }
+
+/* Secciones */
+.seccion .wrap { padding-block: 72px; }
+.seccion + .seccion .wrap { border-top: 1px solid var(--line); }
+.seccion h2 { font-size: clamp(34px, 4.6vw, 48px); font-weight: 700; }
+.seccion .intro { color: var(--muted); margin-top: 12px; max-width: 40em; }
+
+.funciones {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px; margin-top: 36px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+@media (max-width: 900px) { .funciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .funciones { grid-template-columns: 1fr; } }
+.funcion { background: var(--surface); padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.funcion h3 { font-size: 25px; font-weight: 600; letter-spacing: .01em; }
+.funcion p { color: var(--muted); font-size: 16px; }
+.pronto {
+  margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  color: var(--muted); font-size: 16px;
+}
+.etiqueta {
+  font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px;
+}
+
+.pasos { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: paso; }
+@media (max-width: 900px) { .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .pasos { grid-template-columns: 1fr; } }
+.pasos li { counter-increment: paso; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pasos li::before {
+  content: counter(paso); font-family: var(--font-display); font-weight: 700; font-size: 20px;
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid var(--accent); color: var(--accent);
+}
+.pasos h3 { font-size: 24px; font-weight: 600; }
+.pasos p { color: var(--muted); font-size: 16px; }
+
+/* Soporte: banda oscura */
+.banda { background: var(--band); color: var(--band-ink); }
+.banda .wrap { padding-block: 72px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; }
+@media (max-width: 860px) { .banda .wrap { grid-template-columns: 1fr; gap: 28px; } }
+.banda h2 { font-size: clamp(34px, 4.6vw, 48px); font-weight: 700; }
+.banda .intro { color: var(--band-muted); margin-top: 12px; }
+.datos { display: flex; flex-direction: column; border-top: 1px solid var(--band-line); }
+.dato { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 18px 0; border-bottom: 1px solid var(--band-line); }
+.dato .que { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--band-muted); }
+.dato .valor { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: all; }
+.dato .col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dato .botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.banda .btn-secundario { color: var(--band-ink); border-color: var(--band-line); }
+.banda .btn-primario { background: var(--band-ink); color: var(--band); }
+
+/* Contacto */
+.contacto .wrap { padding-block: 72px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; }
+.contacto .texto { max-width: 36em; min-width: 0; }
+.contacto .donde { color: var(--muted); margin-top: 12px; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Nexus Soluciones, inicio">
+      <img src="logo-nexus.jpg" alt="" width="44" height="44">
+      <span>Nexus Soluciones</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a class="solo-ancho" href="#que-hacemos">Qué hacemos</a>
+      <a class="solo-ancho" href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#soporte">Soporte</a>
+      <a class="btn btn-primario btn-chico" href="https://wa.me/522223575474" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Software para restaurantes</p>
+        <h1>El sistema de tu restaurante, instalado y acompañado por quien lo programa.</h1>
+        <p class="lead">Punto de venta, comandas, corte de caja, inventario y un asistente con IA para el gerente. Lo configuramos contigo, en tu restaurante, y estamos en tus primeros servicios.</p>
+        <div class="acciones">
+          <a class="btn btn-primario" href="https://wa.me/522223575474?text=Hola%2C%20me%20interesa%20conocer%20el%20sistema%20para%20mi%20restaurante." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          <a class="btn btn-secundario" href="#que-hacemos">Ver qué incluye</a>
+        </div>
+      </div>
+      <div class="ticket-lado">
+        <div class="ticket" role="img" aria-label="Ejemplo de un corte de turno impreso: venta total de 2,415.50 pesos">
+          <div class="cab">CORTE DE TURNO</div>
+          <div class="sub">Turno noche · 22:47</div>
+          <hr>
+          <div class="renglon"><span>Mesa 7</span><span class="relleno"></span><span>$1,240.00</span></div>
+          <div class="renglon"><span>Mesa 12</span><span class="relleno"></span><span>$860.50</span></div>
+          <div class="renglon"><span>Para llevar</span><span class="relleno"></span><span>$315.00</span></div>
+          <hr>
+          <div class="renglon"><span>Efectivo</span><span class="relleno"></span><span>$1,120.00</span></div>
+          <div class="renglon"><span>T. débito</span><span class="relleno"></span><span>$980.50</span></div>
+          <div class="renglon"><span>T. crédito</span><span class="relleno"></span><span>$315.00</span></div>
+          <div class="renglon"><span>Propinas</span><span class="relleno"></span><span>$241.00</span></div>
+          <hr>
+          <div class="renglon total"><span>VENTA TOTAL</span><span class="relleno"></span><span>$2,415.50</span></div>
+          <div class="renglon"><span>Diferencia en caja</span><span class="relleno"></span><span>$0.00</span></div>
+        </div>
+        <p class="nota-ejemplo">Ejemplo de un corte impreso desde el sistema.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="que-hacemos">
+    <div class="wrap">
+      <h2>Qué hacemos</h2>
+      <p class="intro">Un solo sistema para el piso, la cocina, la caja y la oficina. Funciona en tablet, celular y computadora.</p>
+      <div class="funciones">
+        <article class="funcion">
+          <h3>Punto de venta y comandas</h3>
+          <p>Mesas, cuentas divididas, propinas y comanda directa a cocina o barra.</p>
+        </article>
+        <article class="funcion">
+          <h3>Corte de caja</h3>
+          <p>Cierre por turno con efectivo, tarjeta de débito y crédito, gastos del día y diferencias a la vista.</p>
+        </article>
+        <article class="funcion">
+          <h3>Inventario y recetas</h3>
+          <p>Compras, requisiciones y el costo de cada platillo a partir de tus recetas y subrecetas.</p>
+        </article>
+        <article class="funcion">
+          <h3>Yumper, asistente con IA</h3>
+          <p>El gerente registra un gasto con la foto del ticket, pregunta cómo van las ventas o da de alta una receta platicando.</p>
+        </article>
+        <article class="funcion">
+          <h3>Reservaciones y eventos</h3>
+          <p>Agenda de eventos con anticipo, comprobante y lo que falta por cobrar.</p>
+        </article>
+        <article class="funcion">
+          <h3>Tarjeta de lealtad</h3>
+          <p>Sellos y premios en el celular de tu cliente, sin que tenga que descargar una app.</p>
+        </article>
+      </div>
+      <p class="pronto"><span class="etiqueta">Próximamente</span> Facturación CFDI 4.0 desde el ticket y factura global del día.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="como-trabajamos">
+    <div class="wrap">
+      <h2>Cómo trabajamos</h2>
+      <p class="intro">No te mandamos un usuario y una contraseña. Vamos a tu restaurante y lo dejamos funcionando.</p>
+      <ol class="pasos">
+        <li>
+          <h3>Visita y levantamiento</h3>
+          <p>Vemos cómo opera tu restaurante: mesas, áreas de cocina, formas de pago y quién hace qué.</p>
+        </li>
+        <li>
+          <h3>Configuración</h3>
+          <p>Cargamos tu menú, recetas, usuarios y permisos, e instalamos las impresoras de tickets y comandas.</p>
+        </li>
+        <li>
+          <h3>Primeros servicios juntos</h3>
+          <p>Capacitamos a meseros, caja y gerencia, y te acompañamos mientras el equipo se acostumbra.</p>
+        </li>
+        <li>
+          <h3>Soporte y mejoras</h3>
+          <p>Te atendemos por WhatsApp y ajustamos el sistema a lo que tu operación vaya pidiendo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="banda" id="soporte">
+    <div class="wrap">
+      <div>
+        <h2>Soporte</h2>
+        <p class="intro">Si algo falla en pleno servicio, escríbenos por WhatsApp. Es la forma más rápida de que te atendamos.</p>
+      </div>
+      <div class="datos">
+        <div class="dato">
+          <div class="col">
+            <span class="que">WhatsApp y llamadas</span>
+            <span class="valor" id="dato-tel">+52 222 357 5474</span>
+          </div>
+          <div class="botones">
+            <button class="btn btn-secundario btn-chico" type="button" id="copiar-tel" data-copiar="+52 222 357 5474" data-objetivo="dato-tel">Copiar</button>
+            <a class="btn btn-primario btn-chico" href="https://wa.me/522223575474" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="col">
+            <span class="que">Correo</span>
+            <span class="valor" id="dato-correo">hola.nexussoluciones@gmail.com</span>
+          </div>
+          <div class="botones">
+            <button class="btn btn-secundario btn-chico" type="button" id="copiar-correo" data-copiar="hola.nexussoluciones@gmail.com" data-objetivo="dato-correo">Copiar</button>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="col">
+            <span class="que">Horario de atención</span>
+            <span class="valor">Lunes a domingo, de 10:00 a 23:00</span>
+          </div>
+          <span class="que">Hora del centro de México</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <div class="texto">
+        <h2 style="font-size: clamp(30px, 4vw, 42px); font-weight: 700;">¿Quieres verlo funcionando en tu restaurante?</h2>
+        <p class="donde">Estamos en Veracruz y atendemos restaurantes en todo México.</p>
+      </div>
+      <a class="btn btn-primario" href="https://wa.me/522223575474?text=Hola%2C%20quiero%20agendar%20una%20demostraci%C3%B3n%20del%20sistema." target="_blank" rel="noopener">Agenda una demostración</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nexus Soluciones</span>
+    <span>hola.nexussoluciones@gmail.com · +52 222 357 5474</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copiar]').forEach(function (boton) {
+  boton.addEventListener('click', function () {
+    var texto = boton.getAttribute('data-copiar');
+    var original = boton.textContent;
+    function listo() { boton.textContent = 'Copiado'; setTimeout(function () { boton.textContent = original; }, 1600); }
+    function seleccionar() {
+      var el = document.getElementById(boton.getAttribute('data-objetivo'));
+      if (!el) return;
+      var rango = document.createRange(); rango.selectNodeContents(el);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rango);
+      boton.textContent = 'Selecciónalo y cópialo';
+      setTimeout(function () { boton.textContent = original; }, 2200);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(listo, seleccionar);
+      } else { seleccionar(); }
+    } catch (e) { seleccionar(); }
+  });
+});
+</script>
+</body>
+</html>
